@@ -1,0 +1,387 @@
+ 
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Искусство Тонкочувственного Восприятия | Цигун-дыхание</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            line-height: 1.7;
+            color: #f0f4ff;
+            background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 15px;
+        }
+        
+        header {
+            text-align: center;
+            padding: 50px 15px 40px;
+            background: rgba(15, 52, 96, 0.25);
+            border-radius: 24px;
+            margin: 15px 0;
+            border: 1px solid rgba(0, 191, 255, 0.2);
+            backdrop-filter: blur(12px);
+        }
+        
+        h1 {
+            font-size: clamp(2rem, 6vw, 3.2rem);
+            color: #00bfff;
+            margin-bottom: 12px;
+            text-shadow: 0 0 20px rgba(0, 191, 255, 0.5);
+        }
+        
+        .subtitle {
+            font-size: clamp(1.1rem, 4vw, 1.4rem);
+            color: #ffffff;
+            opacity: 0.95;
+            margin-bottom: 20px;
+        }
+        
+        .tagline {
+            font-style: italic;
+            color: #ffd700;
+            font-size: 1.15rem;
+            opacity: 0.9;
+        }
+        
+        .section {
+            background: rgba(75, 0, 130, 0.18);
+            border-radius: 20px;
+            padding: 25px 20px;
+            margin: 20px 0;
+            border: 1px solid rgba(0, 191, 255, 0.15);
+            backdrop-filter: blur(8px);
+        }
+        
+        h2 {
+            color: #00bfff;
+            margin-bottom: 20px;
+            font-size: clamp(1.6rem, 5vw, 2.2rem);
+            border-bottom: 2px solid rgba(0, 191, 255, 0.3);
+            padding-bottom: 10px;
+            text-shadow: 0 0 10px rgba(0, 191, 255, 0.4);
+        }
+        
+        h3 {
+            color: #a2d2ff;
+            margin: 24px 0 14px;
+            font-size: 1.4rem;
+        }
+        
+        p {
+            margin-bottom: 16px;
+            color: #e0e7ff;
+            font-size: 1.05rem;
+        }
+        
+        img.section-img {
+            width: 100%;
+            height: auto;
+            border-radius: 16px;
+            margin: 20px 0;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+        }
+        
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 18px;
+            margin-top: 24px;
+        }
+        
+        .benefit-card {
+            background: rgba(255, 255, 255, 0.07);
+            padding: 20px;
+            border-radius: 14px;
+            border-left: 4px solid #ffd700;
+            transition: all 0.3s ease;
+        }
+        
+        .benefit-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(255, 215, 0, 0.2);
+        }
+        
+        .benefit-card h4 {
+            color: #ffffff;
+            margin-bottom: 10px;
+            font-weight: 600;
+            font-size: 1.2rem;
+        }
+        
+        .benefit-card p {
+            color: #d0d8ff;
+        }
+        
+        .video-section {
+            text-align: center;
+        }
+        
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 20px;
+            margin: 25px 0;
+            background: #000;
+            border: 2px solid rgba(0, 191, 255, 0.4);
+            box-shadow: 0 10px 40px rgba(0, 191, 255, 0.25);
+        }
+        
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+            border-radius: 20px;
+        }
+        
+        .cta-section {
+            text-align: center;
+            background: linear-gradient(135deg, rgba(0, 191, 255, 0.15), rgba(75, 0, 130, 0.25));
+            border: 2px solid #ffd700;
+            border-radius: 24px;
+            padding: 30px 20px;
+        }
+        
+        .product-card {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 18px;
+            padding: 25px;
+            margin: 25px 0;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+        }
+        
+        .product-title {
+            color: #ffffff;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+        
+        .price {
+            font-size: 2.8rem;
+            color: #ffd700;
+            font-weight: 800;
+            margin: 20px 0;
+            text-shadow: 0 0 15px rgba(255, 215, 0, 0.6);
+        }
+        
+        .buy-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #00bfff, #009acd);
+            color: white;
+            padding: 18px 50px;
+            font-size: 1.4rem;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 60px;
+            margin: 25px 0;
+            transition: all 0.4s ease;
+            box-shadow: 0 8px 30px rgba(0, 191, 255, 0.5);
+            border: 2px solid #ffd700;
+        }
+        
+        .buy-btn:hover {
+            transform: scale(1.06);
+            box-shadow: 0 12px 40px rgba(0, 191, 255, 0.7);
+            background: linear-gradient(135deg, #40e0ff, #00bfff);
+        }
+        
+        .practice-steps .step {
+            position: relative;
+            padding: 18px 20px 18px 65px;
+            margin-bottom: 18px;
+            background: rgba(255, 255, 255, 0.06);
+            border-radius: 14px;
+            border-left: 4px solid #00bfff;
+        }
+        
+        .step:before {
+            counter-increment: step;
+            content: counter(step);
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 38px;
+            height: 38px;
+            background: #ffd700;
+            color: #0f0c29;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+        }
+        
+        footer {
+            text-align: center;
+            padding: 40px 15px 30px;
+            color: #a2d2ff;
+            font-size: 0.95rem;
+        }
+        
+        footer a {
+            color: #00bfff;
+            text-decoration: none;
+        }
+        
+        .quote {
+            font-style: italic;
+            color: #ffd700;
+            border-left: 4px solid #00bfff;
+            padding: 15px 20px;
+            margin: 25px 0;
+            background: rgba(0, 191, 255, 0.1);
+            border-radius: 0 16px 16px 0;
+        }
+        
+        @media (max-width: 768px) {
+            .container { padding: 10px; }
+            header { padding: 40px 15px 30px; }
+            .section { padding: 20px 15px; }
+            .buy-btn { padding: 16px 40px; font-size: 1.3rem; width: 100%; }
+            .price { font-size: 2.4rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌀 Искусство Тонкочувственного Восприятия</h1>
+            <p class="subtitle">Глубинная практика дыхания Цигун для синхронизации тела, энергии и многомерного сознания</p>
+            <p class="tagline">«Настоящее здесь и сейчас такое, какое есть. Расслабление — путь к истине»</p>
+        </header>
+
+        <section class="section">
+            <h2>✨ О практике</h2>
+            <p>Эта практика — путь к пробуждению спящих нейронов и ускорению сознания. Когда мы отпускаем мысли о прошлом и будущем, активируются дремлющие нейронные сети, и мы начинаем воспринимать весь спектр ощущений без усилий.</p>
+            
+            <div class="quote">
+                «Чувствование есть, чувствующего нет. Я не есть сон — я сновидящий. Я просто есть».
+            </div>
+            
+            <p>Практика основана на биомеханике естества: капиллярном кровенаполнении, свободной аорте и дыхании костным мозгом.</p>
+            
+            <img src="https://i.ytimg.com/vi/D4iDMhY7Iwk/maxresdefault.jpg" alt="Медитация Цигун — дыхание костями" class="section-img">
+        </section>
+
+        <section class="section">
+            <h2>🔑 Ключевые элементы практики</h2>
+            <img src="https://icdn.lenta.ru/images/2023/05/30/18/20230530185237221/wide_16_9_caf13b28939321a4e1b378a370fa9668.jpg" alt="Практика Цигун дыхание животом" class="section-img">
+            
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <h4>🫁 Дыхание аортой</h4>
+                    <p>Надутый живот на вдохе и выдохе освобождает аорту — мощный поток энергии крови.</p>
+                </div>
+                <div class="benefit-card">
+                    <h4>🦴 Дыхание костями</h4>
+                    <p>Осознание живых костей. Костный мозг питается через капилляры — дыхание всем телом.</p>
+                </div>
+                <div class="benefit-card">
+                    <h4>⚡ Магнитная плотность</h4>
+                    <p>Синхронизация рук с дыханием создаёт энергетический шар и статическое электричество.</p>
+                </div>
+                <div class="benefit-card">
+                    <h4>🔒 Запечатывание энергии</h4>
+                    <p>Напряжение мышц на выдохе запечатывает энергию, усиливая внутреннее свечение.</p>
+                </div>
+                <div class="benefit-card">
+                    <h4>🌬️ Дыхание Уджай + звук «Ш»</h4>
+                    <p>Тихий звук рождается сам при совершенной красоте и свете.</p>
+                </div>
+                <div class="benefit-card">
+                    <h4>🧹 Световой пылесос</h4>
+                    <p>Портал над головой направляет всё временное к Источнику.</p>
+                </div>
+            </div>
+            
+            <img src="https://www.m24.ru/b/d/nBkSUhL2hlYnkM-xPqzJrMCqzJ318Ji-miDHnvyDoGuQYX7XByXLjCdwu5tI-BaO-42NvWWBK8AqGfS8kjIzIymM8G1N_xHb1A=79v1wuUDvHRfTSK2pB537Q.jpg" alt="Аура и энергетическое поле в медитации" class="section-img">
+        </section>
+
+        <section class="section video-section">
+            <h2>🎥 Смотреть практику</h2>
+            <div class="video-container">
+                <iframe src="https://vkvideo.ru/video-186690269_456239284?list=2364f12882b930000d&t=9s" 
+                        allow="autoplay; encrypted-media" 
+                        allowfullscreen></iframe>
+            </div>
+            <a href="https://vkvideo.ru/video-186690269_456239284?list=2364f12882b930000d&t=9s" 
+               style="color: #00bfff; font-weight: 600; text-decoration: none;" target="_blank">
+               ▶ Открыть видео в новом окне
+            </a>
+        </section>
+
+        <section class="section cta-section">
+            <h2>🎧 Приобрести аудиофайл практики</h2>
+            
+            <div class="product-card">
+                <div class="product-title">Полная запись «Тонкочувственное Восприятие»</div>
+                <p>Авторская аудиозапись с ведением, настройками и техниками Цигун</p>
+                
+                <ul style="list-style: none; color: #d0d8ff; margin: 20px 0; padding-left: 0;">
+                    <li style="margin: 10px 0; position: relative; padding-left: 30px;">✓ ~45 минут глубокой практики</li>
+                    <li style="margin: 10px 0; position: relative; padding-left: 30px;">✓ MP3 высокое качество</li>
+                    <li style="margin: 10px 0; position: relative; padding-left: 30px;">✓ Все техники: аорта, кости, Уджай, пылесос</li>
+                </ul>
+                
+                <div class="price">1308 ₽</div>
+                <p style="color: #a2d2ff; font-size: 1rem;">Единовременная оплата • Мгновенный доступ</p>
+            </div>
+            
+            <a href="https://t.me/tribute/app?startapp=psw6" 
+               class="buy-btn" 
+               target="_blank">
+               🛒 Приобрести аудиофайл
+            </a>
+        </section>
+
+        <section class="section">
+            <h2>🌌 Философия практики</h2>
+            <div class="practice-steps" style="counter-reset: step;">
+                <div class="step">
+                    <strong>Единое сознание</strong>
+                    Огромное пространство, где всё воспринимается через одно сознание.
+                </div>
+                <div class="step">
+                    <strong>Пустота как основа</strong>
+                    Всё соткано из пустоты и является ею.
+                </div>
+                <div class="step">
+                    <strong>Сновидящий</strong>
+                    Я — не сон, я — сновидящий.
+                </div>
+            </div>
+            
+            <img src="https://thumbs.dreamstime.com/b/%D0%B2%D1%81%D0%B5%D0%BB%D0%B5%D0%BD%D0%BD%D0%B0%D1%8F-%D0%BC%D0%B5%D0%B4%D0%B8%D1%82%D0%B0%D1%86%D0%B8%D1%8F-%D0%B8%D1%81%D1%86%D0%B5%D0%BB%D1%8F%D0%B5%D1%82-%D1%8D%D0%BD%D0%B5%D1%80%D0%B3%D0%B5%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5-%D0%BF%D1%83%D1%87%D0%BA%D0%B8-%D1%87%D0%B5%D0%BB%D0%BE%D0%B2%D0%B5%D1%87%D0%B5%D1%81%D0%BA%D0%BE%D0%B3%D0%BE-334114181.jpg" alt="Космическая медитация и энергетический свет" class="section-img">
+        </section>
+
+        <footer>
+            <p>🙏 Практика создана с любовью к традиции Цигун и знанию о сознании</p>
+            <p>© 2026 | Вопросы: <a href="mailto:wuallar@gmail.com">wuallar@gmail.com</a></p>
+        </footer>
+    </div>
+</body>
+</html>
